@@ -68,18 +68,20 @@ body.locked{overflow:hidden;height:100vh}
 .hand{font-family:"Parisienne",cursive}
 
 /* ---------- Ouverture ---------- */
-#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;color:#fff;
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);overflow:hidden;color:#fff;
   background:url("aquarelle.jpg") center bottom/cover no-repeat,
              linear-gradient(170deg,#b46ae0 0%,#9a4fd1 45%,#6f2fa8 100%);
   background-blend-mode:multiply;
   transition:opacity 1s ease .7s, visibility 0s linear 1.7s}
 #cover.open{opacity:0;visibility:hidden}
 #cover .frame{position:absolute;inset:18px;border:1px solid rgba(255,255,255,.35);pointer-events:none;border-radius:14px}
-.cover-staff{position:absolute;left:-10%;width:120%;top:9%;opacity:.55;pointer-events:none}
-.cover-inner{position:relative;text-align:center;padding:24px;transition:transform 1.2s cubic-bezier(.6,0,.2,1),opacity .8s}
+.cover-staff{display:block;position:relative;left:50%;transform:translateX(-50%);width:min(115vw,480px);
+  margin:0 0 18px;opacity:.55;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cover-inner{position:relative;text-align:center;padding:24px;width:100%;max-width:600px;transition:transform 1.2s cubic-bezier(.6,0,.2,1),opacity .8s}
 #cover.open .cover-inner{transform:translateY(-40px) scale(.96);opacity:0}
 .cover-kicker{letter-spacing:.35em;text-transform:uppercase;font-size:11px;color:rgba(255,255,255,.85)}
-.cover-names{font-size:clamp(50px,14.5vw,82px);line-height:1.05;margin:18px 0 8px;color:#fff;text-shadow:0 2px 18px rgba(60,10,100,.35)}
+.cover-names{margin:44px 0 14px;color:#fff;filter:drop-shadow(0 2px 14px rgba(60,10,100,.35))}
 .cover-date{font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.12em;color:rgba(255,255,255,.92)}
 .seal{margin:42px auto 18px;width:98px;height:98px;border-radius:50%;border:0;cursor:pointer;
   background:radial-gradient(circle at 35% 30%,#fff,#f1e6fa 55%,#d6bcec);
@@ -109,8 +111,16 @@ body.opened .hero-text > *:nth-child(3){animation-delay:1.9s}
 body.opened .hero-text > *:nth-child(4){animation-delay:2.4s}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero-kicker{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;font-size:15px;font-weight:500}
-.hero-names{font-size:clamp(56px,16vw,104px);line-height:1;margin:8px 0 10px}
+.hero-names{margin:8px 0 14px;filter:drop-shadow(0 2px 12px rgba(40,5,70,.45))}
 .amp{font-size:.72em;padding:0 .08em;opacity:.9}
+.noms{display:block;margin:0 auto;aspect-ratio:1.076;background-color:currentColor;
+  -webkit-mask:url("noms.svg") center/contain no-repeat;mask:url("noms.svg") center/contain no-repeat}
+.initiales{display:block;width:70px;aspect-ratio:1.587;background-color:currentColor;
+  -webkit-mask:url("initiales.svg") center/contain no-repeat;mask:url("initiales.svg") center/contain no-repeat}
+.cover-names .noms{width:min(62vw,340px)}
+.hero-names .noms{width:min(66vw,330px)}
+.t-names .noms{width:200px;margin-top:8px}
+footer .noms{width:210px;margin-bottom:12px}
 .hero-date{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.1em}
 .scroll-cue{margin-top:26px;display:inline-block;width:1px;height:44px;background:linear-gradient(#fff,transparent)}
 
@@ -170,7 +180,7 @@ h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;line-he
 .ticket > *{position:relative}
 .t-top{padding:28px 22px 24px}
 .t-date{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;letter-spacing:.3em}
-.t-names{font-size:46px;line-height:1.05;margin-top:6px}
+.t-names{color:var(--ink)}
 .t-msg{font-size:22px;line-height:1.45;margin-top:14px;color:var(--ink)}
 .t-place{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;
   font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px}
@@ -191,7 +201,7 @@ footer::before{content:"";position:absolute;inset:0;background:url("aquarelle.jp
   -webkit-mask-image:linear-gradient(transparent 0%,rgba(0,0,0,.3) 35%,rgba(0,0,0,.75) 70%,#000 100%);
           mask-image:linear-gradient(transparent 0%,rgba(0,0,0,.3) 35%,rgba(0,0,0,.75) 70%,#000 100%)}
 footer > *{position:relative}
-footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:var(--ink);display:block;margin-bottom:6px}
+footer .noms-wrap{color:var(--ink);filter:drop-shadow(0 0 14px rgba(255,255,255,.9))}
 
 .music-btn{position:fixed;right:14px;bottom:14px;z-index:40;width:46px;height:46px;border-radius:50%;border:0;
   background:var(--ink);color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(75,21,119,.35);cursor:pointer;display:none}
@@ -208,7 +218,9 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
 
 <!-- Ouverture -->
 <div id="cover" role="dialog" aria-label="Ouvrir l'invitation">
-  <svg class="cover-staff" viewBox="0 0 600 160" fill="none" stroke="#fff" stroke-width="1.4" aria-hidden="true">
+  <div class="frame"></div>
+  <div class="cover-inner">
+    <svg class="cover-staff" viewBox="0 0 600 160" fill="none" stroke="#fff" stroke-width="1.4" aria-hidden="true">
     <path d="M0 40 C150 0 250 120 400 70 S560 20 600 30"/><path d="M0 52 C150 12 250 132 400 82 S560 32 600 42"/>
     <path d="M0 64 C150 24 250 144 400 94 S560 44 600 54"/><path d="M0 76 C150 36 250 156 400 106 S560 56 600 66"/>
     <path d="M0 88 C150 48 250 168 400 118 S560 68 600 78"/>
@@ -218,10 +230,8 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
       <ellipse cx="480" cy="52" rx="8" ry="5.5" transform="rotate(-20 480 52)"/></g>
     <path d="M127 56V18M237 86V48M337 90V52M487 50V12M237 48l100 4"/>
   </svg>
-  <div class="frame"></div>
-  <div class="cover-inner">
     <div class="cover-kicker">Invitation au mariage de</div>
-    <div class="cover-names script" id="coverNames"></div>
+    <div class="cover-names" id="coverNames"></div>
     <div class="cover-date" id="coverDate"></div>
     <button class="seal" id="openBtn" aria-label="Ouvrir l'invitation"><span id="sealInitials"></span></button>
     <div class="cover-hint">Touchez le sceau pour ouvrir</div>
@@ -231,7 +241,7 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
 <header class="hero">
   <div class="hero-photo" id="heroPhoto"></div>
   <div class="hero-text">
-    <div class="hero-names script" id="heroNames"></div>
+    <div class="hero-names" id="heroNames"></div>
     <div class="hero-date" id="heroDate"></div>
     <div><span class="scroll-cue"></span></div>
   </div>
@@ -299,7 +309,7 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
       <div class="ticket">
         <div class="t-top">
           <div class="t-date" id="tDate"></div>
-          <div class="t-names script" id="tNames"></div>
+          <div class="t-names" id="tNames"></div>
           <p class="t-msg hand" id="tMsg"></p>
           <div class="t-place">
             <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
@@ -316,7 +326,7 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
 </main>
 
 <footer>
-  <span class="script" id="footNames"></span>
+  <div class="noms-wrap" id="footNames"></div>
   <div id="contact"></div>
 </footer>
 
@@ -325,10 +335,9 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
 <script>
 (function(){
   const M = MARIAGE, $ = id => document.getElementById(id);
-  const names = `${M.marie1} <span class="amp">&amp;</span> ${M.marie2}`;
-  $("coverNames").innerHTML = names; $("heroNames").innerHTML = names; $("tNames").innerHTML = names;
-  $("footNames").textContent = `${M.marie1} & ${M.marie2}`;
-  $("sealInitials").textContent = M.marie1[0] + M.marie2[0];
+  const names = `<span class="noms" role="img" aria-label="${M.marie1} et ${M.marie2}"></span>`;
+  for (const id of ["coverNames","heroNames","tNames","footNames"]) $(id).innerHTML = names;
+  $("sealInitials").innerHTML = `<span class="initiales" aria-hidden="true"></span>`;
   $("coverDate").textContent = M.dateTexte; $("heroDate").textContent = M.dateTexte;
   $("message").textContent = M.message; $("contact").textContent = M.contact;
   $("dJour").textContent = M.jour; $("dNum").textContent = M.jourNum; $("dMois").textContent = M.mois; $("dAnnee").textContent = M.annee;
@@ -389,9 +398,11 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
 
   // Carte d'entrée : lien du type ?n=D-001&c=GUID
   const p = new URLSearchParams(location.search);
-  const code = (p.get("c") || "").trim().toUpperCase();
-  const num = (p.get("n") || "").trim();
-  const valid = /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/.test(code);
+  // Mode aperçu (?apercu) : carte d'exemple pour les mariés, avec un QR qui n'ouvre pas la porte
+  const apercu = p.has("apercu");
+  const code = apercu ? "APERCU-CARTE-NON-VALABLE" : (p.get("c") || "").trim().toUpperCase();
+  const num = apercu ? "EXEMPLE" : (p.get("n") || "").trim();
+  const valid = apercu || /^[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}$/.test(code);
   const body = $("ticketBody");
   if (!valid || typeof qrcode === "undefined") {
     body.innerHTML = `<div class="ticket-error">${!valid
@@ -404,6 +415,7 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
   body.innerHTML = `
     <div class="qr-box"><img id="qrImg" alt="Code QR d'entrée ${num}" src="${dataUrl}"></div>
     ${num ? `<div class="ticket-num">Carte N° ${num}</div>` : ""}
+    ${apercu ? `<div class="ticket-error" style="margin-top:12px"><b>Aperçu pour les mariés.</b> Ce code QR est un exemple et ne permet pas d'entrer. Chaque invité recevra son propre code.</div>` : ""}
     <p class="ticket-note">${M.noteCarte}</p>
     <button class="btn" id="saveBtn">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
@@ -419,20 +431,26 @@ footer .script{font-size:58px;text-shadow:0 0 18px rgba(255,255,255,.8);color:va
     g.fillStyle = "#fff";
     if (g.roundRect) { g.beginPath(); g.roundRect(x0,y0,w,h,r); g.fill(); } else g.fillRect(x0,y0,w,h);
     g.textAlign = "center"; g.fillStyle = "#4b1577";
-    g.font = "600 44px 'Cormorant Garamond'"; g.fillText(M.dateCourte.split("").join(" "), W/2, 150);
-    g.font = "110px 'Great Vibes'"; g.fillText(`${M.marie1} & ${M.marie2}`, W/2, 285);
-    g.font = "600 46px 'Cormorant Garamond'"; g.fillText(`Réception · ${M.reception.nom}, ${M.reception.adresse.split(",")[0]}`, W/2, 370);
+    g.font = "600 44px 'Cormorant Garamond'"; g.fillText(M.dateCourte.split("").join(" "), W/2, 125);
+    try {
+      const nm = new Image(); nm.src = "noms.svg"; await nm.decode();
+      const nh = 230, nw = nh * 1.076, oc = document.createElement("canvas"); oc.width = nw*2; oc.height = nh*2;
+      const og = oc.getContext("2d"); og.drawImage(nm, 0, 0, oc.width, oc.height);
+      og.globalCompositeOperation = "source-in"; og.fillStyle = "#4b1577"; og.fillRect(0,0,oc.width,oc.height);
+      g.drawImage(oc, (W-nw)/2, 150, nw, nh);
+    } catch(e) { g.font = "600 70px 'Cormorant Garamond'"; g.fillText(`${M.marie1} & ${M.marie2}`, W/2, 300); }
+    g.font = "600 46px 'Cormorant Garamond'"; g.fillText(`Réception · ${M.reception.nom}, ${M.reception.adresse.split(",")[0]}`, W/2, 440);
     g.setLineDash([4,14]); g.lineWidth = 6; g.lineCap = "round"; g.strokeStyle = "#a95bd8";
-    g.beginPath(); g.moveTo(90, 430); g.lineTo(W-90, 430); g.stroke(); g.setLineDash([]);
-    g.fillStyle = "#a95bd8"; g.beginPath(); g.arc(x0, 430, 34, 0, 7); g.arc(x0+w, 430, 34, 0, 7); g.fill();
+    g.beginPath(); g.moveTo(90, 490); g.lineTo(W-90, 490); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#a95bd8"; g.beginPath(); g.arc(x0, 490, 34, 0, 7); g.arc(x0+w, 490, 34, 0, 7); g.fill();
     const q = new Image(); q.src = dataUrl; await q.decode();
-    const s = 720, qx = (W-s)/2, qy = 500;
+    const s = 720, qx = (W-s)/2, qy = 545;
     g.imageSmoothingEnabled = false; g.drawImage(q, qx, qy, s, s);
     g.fillStyle = "#4b1577"; g.font = "600 54px 'Cormorant Garamond'";
-    if (num) g.fillText(`Carte N° ${num}`, W/2, 1310);
+    if (num) g.fillText(`Carte N° ${num}`, W/2, 1340);
     g.font = "italic 34px 'Cormorant Garamond'";
-    g.fillText("Carte obligatoire, à présenter à l'entrée de la salle.", W/2, 1380);
-    g.fillText("Merci de la conserver précieusement.", W/2, 1425);
+    g.fillText("Carte obligatoire, à présenter à l'entrée de la salle.", W/2, 1400);
+    g.fillText("Merci de la conserver précieusement.", W/2, 1445);
     const a = document.createElement("a");
     a.download = `carte-entree-${num || "mariage"}.png`; a.href = c.toDataURL("image/png"); a.click();
   });
