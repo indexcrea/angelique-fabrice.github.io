@@ -102,7 +102,7 @@ body.opened .hero-photo{animation:kenburns 14s ease-out forwards}
 @keyframes kenburns{from{transform:scale(1.18)}to{transform:scale(1.02)}}
 .hero::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(60,15,95,0) 45%,rgba(60,15,95,.55) 78%,rgba(60,15,95,.85) 100%)}
-.hero-text{position:absolute;left:0;right:0;bottom:8vh;z-index:2;text-align:center;color:#fff;padding:0 16px}
+.hero-text{position:absolute;left:0;right:0;bottom:3vh;z-index:2;text-align:center;color:#fff;padding:0 16px}
 .hero-text > *{opacity:0;transform:translateY(18px)}
 body.opened .hero-text > *{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) forwards}
 body.opened .hero-text > *:nth-child(1){animation-delay:1.2s}
@@ -111,18 +111,19 @@ body.opened .hero-text > *:nth-child(3){animation-delay:1.9s}
 body.opened .hero-text > *:nth-child(4){animation-delay:2.4s}
 @keyframes rise{to{opacity:1;transform:none}}
 .hero-kicker{font-family:"Cormorant Garamond",serif;letter-spacing:.3em;text-transform:uppercase;font-size:15px;font-weight:500}
-.hero-names{margin:8px 0 14px;filter:drop-shadow(0 2px 12px rgba(40,5,70,.45))}
+.hero-names{margin:0 0 8px;filter:drop-shadow(0 2px 12px rgba(40,5,70,.45))}
 .amp{font-size:.72em;padding:0 .08em;opacity:.9}
 .noms{display:block;margin:0 auto;aspect-ratio:1.076;background-color:currentColor;
   -webkit-mask:url("noms.svg") center/contain no-repeat;mask:url("noms.svg") center/contain no-repeat}
 .initiales{display:block;width:70px;aspect-ratio:1.587;background-color:currentColor;
   -webkit-mask:url("initiales.svg") center/contain no-repeat;mask:url("initiales.svg") center/contain no-repeat}
 .cover-names .noms{width:min(62vw,340px)}
-.hero-names .noms{width:min(66vw,330px)}
+.hero-names .noms{width:min(50vw,215px)}
+@media (min-aspect-ratio:4/5){.hero-photo{background-position:center 33%}}
 .t-names .noms{width:200px;margin-top:8px}
 footer .noms{width:210px;margin-bottom:12px}
-.hero-date{font-family:"Cormorant Garamond",serif;font-size:21px;letter-spacing:.1em}
-.scroll-cue{margin-top:26px;display:inline-block;width:1px;height:44px;background:linear-gradient(#fff,transparent)}
+.hero-date{font-family:"Cormorant Garamond",serif;font-size:18px;letter-spacing:.1em}
+.scroll-cue{margin-top:12px;display:inline-block;width:1px;height:30px;background:linear-gradient(#fff,transparent)}
 
 /* ---------- Sections ---------- */
 main{max-width:560px;margin:0 auto;padding:0 16px}
